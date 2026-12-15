@@ -91,8 +91,7 @@ export default function OverviewTab({ user, setActiveTab, onOpenVerify }) {
 
                     <div className="flex flex-wrap items-center gap-3">
                         <button
-                            onClick={() => setActiveTab('github')}
-                            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/40 text-purple-200 font-medium text-sm transition cursor-pointer"
+                            onClick={() => setActiveTab('github', 'publisher')}                            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/40 text-purple-200 font-medium text-sm transition cursor-pointer"
                         >
                             <FolderUp className="w-4 h-4 text-purple-400" /> 1-Click Folder Push
                         </button>
@@ -359,8 +358,7 @@ export default function OverviewTab({ user, setActiveTab, onOpenVerify }) {
                     </div>
 
                     <button
-                        onClick={() => setActiveTab('github')}
-                        className="px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs transition flex items-center gap-2 shadow-lg shadow-purple-600/25 cursor-pointer shrink-0 self-start md:self-auto"
+                        onClick={() => setActiveTab('github', 'publisher')}                        className="px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs transition flex items-center gap-2 shadow-lg shadow-purple-600/25 cursor-pointer shrink-0 self-start md:self-auto"
                     >
                         <FolderUp className="w-4 h-4" />
                         <span>Launch 1-Click Push</span>

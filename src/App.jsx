@@ -36,6 +36,7 @@ function GithubIcon({ className = "w-4 h-4" }) {
 export default function App() {
     const { user, logout, loginWithToken, updateUser } = useAuth();
     const [activeTab, setActiveTab] = useState('overview');
+    const [githubSubView, setGithubSubView] = useState('intelligence');
     const [showLanding, setShowLanding] = useState(false);
     const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
     const [isBioModalOpen, setIsBioModalOpen] = useState(false);
@@ -45,7 +46,10 @@ export default function App() {
     const [isExchangingGitHub, setIsExchangingGitHub] = useState(false);
     const [githubAuthError, setGithubAuthError] = useState('');
 
-    const handleSelectTab = (tab) => {
+    const handleSelectTab = (tab, subView = 'intelligence') => {
+        if (tab === 'github') {
+            setGithubSubView(subView);
+        }
         setActiveTab(tab);
         setShowLanding(false);
     };
@@ -290,7 +294,12 @@ export default function App() {
                                 onOpenProfile={() => setIsProfileModalOpen(true)}
                             />
                         )}
-                        {activeTab === 'github' && <GitHubTab onOpenVerify={() => setIsBioModalOpen(true)} />}
+                        {activeTab === 'github' && (
+                            <GitHubTab
+                                onOpenVerify={() => setIsBioModalOpen(true)}
+                                initialView={githubSubView}
+                            />
+                        )}
                         {activeTab === 'leetcode' && <LeetCodeTab onOpenVerify={() => setIsBioModalOpen(true)} />}
                         {activeTab === 'study' && <StudyTab />}
                         {activeTab === 'ai' && <AiCopilotTab user={user} />}

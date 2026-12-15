@@ -27,7 +27,7 @@ function GithubIcon({ className = "w-4 h-4" }) {
     );
 }
 
-export default function GitHubTab({ onOpenVerify }) {
+export default function GitHubTab({ onOpenVerify, initialView = 'intelligence' }) {
     const { user, updateUser } = useAuth();
     const verifiedUsername = user?.gitHubUsername || '';
 
@@ -48,7 +48,20 @@ export default function GitHubTab({ onOpenVerify }) {
     const [loadingManifest, setLoadingManifest] = useState(false);
 
     // Sub-view Switcher: 'intelligence' (original analytics) OR 'publisher' (1-click folder push)
-    const [subView, setSubView] = useState('intelligence');
+    const [subView, setSubView] = useState(initialView);
+    const [prevInitialView, setPrevInitialView] = useState(initialView);
+
+    if (initialView !== prevInitialView) {
+        setPrevInitialView(initialView);
+        setSubView(initialView);
+    }
+
+    // Smoothly scroll to top when opening the 1-Click Folder Push view
+    useEffect(() => {
+        if (subView === 'publisher') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }, [subView]);
 
     // 1. Inspect commit stream for a specific repository (Declared first so it can be called safely)
     const inspectRepoCommits = async (ownerName, repoName, botsExcluded) => {
