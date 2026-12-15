@@ -11,9 +11,11 @@ import {
     Plus,
     CheckCircle2,
     ExternalLink,
-    Trophy
+    Trophy,
+    FolderUp
 } from 'lucide-react';
 import CustomPlatformModal from './CustomPlatformModal';
+
 function safeParseStats(json) {
     if (!json) return null;
     try {
@@ -22,6 +24,7 @@ function safeParseStats(json) {
         return null;
     }
 }
+
 export default function OverviewTab({ user, setActiveTab, onOpenVerify }) {
     const isVerified = Boolean(user?.gitHubUsername && user?.leetCodeUsername);
 
@@ -82,11 +85,17 @@ export default function OverviewTab({ user, setActiveTab, onOpenVerify }) {
                             Welcome back, {user?.username || 'Developer'}! 👋
                         </h2>
                         <p className="text-sm text-zinc-400 mt-2 max-w-xl leading-relaxed">
-                            Your real-time productivity command center is operational. Authenticate ownership of your coding accounts, audit genuine velocity, and generate daily standups in one click.
+                            Your real-time productivity command center is operational. Authenticate ownership of your coding accounts, push local folders straight to GitHub, and generate daily standups in one click.
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
+                        <button
+                            onClick={() => setActiveTab('github')}
+                            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 border border-purple-500/40 text-purple-200 font-medium text-sm transition cursor-pointer"
+                        >
+                            <FolderUp className="w-4 h-4 text-purple-400" /> 1-Click Folder Push
+                        </button>
                         <button
                             onClick={() => setActiveTab('ai')}
                             className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm transition shadow-lg shadow-indigo-600/25 cursor-pointer"
@@ -176,14 +185,13 @@ export default function OverviewTab({ user, setActiveTab, onOpenVerify }) {
                     <div className="p-6 text-center border border-dashed border-zinc-800 rounded-2xl bg-zinc-950/40 space-y-2">
                         <p className="text-xs text-zinc-400 font-medium">No specialized platforms linked yet.</p>
                         <p className="text-[11px] text-zinc-500 max-w-md mx-auto">
-                            Click "+ Connect Platform" to link and verify your CodeChef, GeeksforGeeks, HackerRank, or Codeforces accounts via our 30-second token handshake.
+                            Click &quot;+ Connect Platform&quot; to link and verify your CodeChef, GeeksforGeeks, HackerRank, or Codeforces accounts via our 30-second token handshake.
                         </p>
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                         {verifiedCustomPlatforms.map((p) => {
                             const stats = safeParseStats(p.cachedStatsJson);
-                            // Badge color scheme by platform
                             const badgeTheme =
                                 p.platformType === 'CodeChef'
                                     ? 'border-amber-500/30 text-amber-400'
@@ -330,7 +338,36 @@ export default function OverviewTab({ user, setActiveTab, onOpenVerify }) {
                 </div>
             </div>
 
-           
+            {/* 5. Featured Tool Spotlight: 1-Click GitHub Folder Push */}
+            <div className="relative overflow-hidden p-6 rounded-3xl bg-gradient-to-r from-purple-950/40 via-zinc-900 to-zinc-950 border border-purple-500/30 shadow-xl">
+                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                    <div className="space-y-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-semibold">
+                                <FolderUp className="w-3.5 h-3.5" /> Featured Tool • Zero-Terminal Git Push
+                            </span>
+                            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-bold font-mono">
+                                AUTO-IGNORES .env &amp; node_modules
+                            </span>
+                        </div>
+                        <h3 className="text-lg font-bold text-white tracking-tight">
+                            1-Click GitHub Project Folder Push
+                        </h3>
+                        <p className="text-xs text-zinc-400 max-w-2xl leading-relaxed">
+                            Select any local project folder and push clean commits directly to a new or existing GitHub repository right from your browser — heavy build artifacts (<code className="text-purple-300 font-mono">node_modules</code>, <code className="text-purple-300 font-mono">bin/obj</code>) and secrets (<code className="text-purple-300 font-mono">.env</code>) are filtered out automatically.
+                        </p>
+                    </div>
+
+                    <button
+                        onClick={() => setActiveTab('github')}
+                        className="px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs transition flex items-center gap-2 shadow-lg shadow-purple-600/25 cursor-pointer shrink-0 self-start md:self-auto"
+                    >
+                        <FolderUp className="w-4 h-4" />
+                        <span>Launch 1-Click Push</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                    </button>
+                </div>
+            </div>
 
             {/* 6. Custom Platform Verification Modal */}
             <CustomPlatformModal
